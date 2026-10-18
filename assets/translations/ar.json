@@ -3,6 +3,14 @@
 
   "language": "اللغة",
   "choose_language": "اختر لغتك",
+  "language_title": "اللغة",
+  "language_subtitle": "اختر لغتك المفضلة للتطبيق",
+  "lang_english_name": "الإنجليزية",
+  "lang_english_native": "English",
+  "lang_arabic_name": "العربية",
+  "lang_arabic_native": "العربية",
+  "lang_save_button": "حفظ التغييرات",
+  "lang_changed_success": "تم تغيير اللغة بنجاح",
 
   "categories_lessons": {
     "all" : "الكل",

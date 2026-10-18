@@ -3,6 +3,14 @@
 
   "language": "Language",
   "choose_language": "Choose your language",
+  "language_title": "Language",
+  "language_subtitle": "Select your preferred application language",
+  "lang_english_name": "English",
+  "lang_english_native": "English",
+  "lang_arabic_name": "Arabic",
+  "lang_arabic_native": "العربية",
+  "lang_save_button": "Save Changes",
+  "lang_changed_success": "Language changed successfully",
 
 
   "categories_lessons": {

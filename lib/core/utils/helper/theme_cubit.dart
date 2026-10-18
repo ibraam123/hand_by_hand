@@ -10,7 +10,7 @@ class ThemeCubit extends Cubit<ThemeState> {
   static const String _languageKey = 'isEnglish';
 
 
-  ThemeCubit() : super(const ThemeInitial(themeMode: ThemeMode.light , isEnglish: true)) {
+  ThemeCubit() : super(const ThemeInitial(themeMode: ThemeMode.light)) {
     _loadTheme();
   }
 
@@ -40,8 +40,13 @@ class ThemeCubit extends Cubit<ThemeState> {
     emit(ThemeInitial(
       themeMode: state.themeMode,
       isEnglish: newLanguage,
-      isLoading: false,
     ));
+  }
+
+  Future<void> changeLanguage(BuildContext context, Locale newLocale) async {
+    final isEnglish = newLocale.languageCode == 'en';
+    await context.setLocale(newLocale);
+    _setAndSaveLanguage(isEnglish);
   }
 
   void _setAndSaveLanguage(bool isEnglish) {

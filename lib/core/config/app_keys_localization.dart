@@ -6,6 +6,16 @@
 class AppKeys {
   // App
   static const String appName = 'app_name';
+
+  // Language
+  static const String langScreenTitle = 'language_title';
+  static const String langScreenSubtitle = 'language_subtitle';
+  static const String langEnglishName = 'lang_english_name';
+  static const String langEnglishNative = 'lang_english_native';
+  static const String langArabicName = 'lang_arabic_name';
+  static const String langArabicNative = 'lang_arabic_native';
+  static const String langSaveButton = 'lang_save_button';
+  static const String langChangedSuccess = 'lang_changed_success';
 }
 
 /// Authentication Keys

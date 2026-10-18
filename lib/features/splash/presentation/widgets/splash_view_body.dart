@@ -57,7 +57,7 @@ class _SplashViewBodyState extends State<SplashViewBody>
         controller: _controller,
         onLoaded: (composition) {
           _controller
-            ..duration = composition.duration;
+            .duration = composition.duration;
           _controller.forward().whenComplete(() {
             _navigateAfterSplash();
           });
