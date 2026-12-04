@@ -12,13 +12,15 @@ abstract class PlacesRemote {
 }
 
 class PlacesRemoteImpl implements PlacesRemote {
+  static const String _collection = 'places';
+
   final FirebaseFirestore firestore;
   PlacesRemoteImpl(this.firestore);
 
   @override
   Future<void> addPlace(PlaceModel place) async {
     final querySnapshot = await firestore
-        .collection("accessible_location")
+        .collection(_collection)
         .where('name', isEqualTo: place.name)
         .limit(1)
         .get();
@@ -27,7 +29,7 @@ class PlacesRemoteImpl implements PlacesRemote {
       throw ServerFailure.fromFirestoreError("Place already exists");
     }
 
-    await firestore.collection("accessible_location").add(place.toFirestore());
+    await firestore.collection(_collection).add(place.toMap());
   }
 
   @override
@@ -36,7 +38,11 @@ class PlacesRemoteImpl implements PlacesRemote {
     required int limit,
     DocumentSnapshot<Object?>? lastDocument,
   }) async {
-    Query query = firestore.collection("accessible_location").limit(limit);
+    // Paged query: never an unbounded read of the collection.
+    Query query = firestore
+        .collection(_collection)
+        .orderBy('name')
+        .limit(limit);
     if (lastDocument != null) {
       query = query.startAfterDocument(lastDocument);
     }

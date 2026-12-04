@@ -1,15 +1,18 @@
-// entities/place.dart
+/// Place entity shared by the list and map features.
 class PlaceEntitiy {
-
+  final String id;
   final String name;
+  final String? description;
+  final String? category;
   final double lat;
   final double lng;
-  final String type;
 
-  PlaceEntitiy({
+  const PlaceEntitiy({
+    required this.id,
     required this.name,
     required this.lat,
     required this.lng,
-    required this.type,
+    this.description,
+    this.category,
   });
 }

@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hand_by_hand/core/config/app_keys_localization.dart';
+import 'package:hand_by_hand/core/config/routes.dart';
 import '../../../domain/entities/category_entitiy.dart';
 import '../../logic/place_cubit.dart';
 import '../widgets/category_chip.dart';
@@ -77,6 +79,17 @@ class _AccessibleLocationScreenState extends State<AccessibleLocationScreen> {
           style: theme.appBarTheme.titleTextStyle,
         ),
         centerTitle: true,
+        actions: [
+          Semantics(
+            label: MapKeys.openMap.tr(),
+            button: true,
+            child: IconButton(
+              tooltip: MapKeys.openMap.tr(),
+              icon: const Icon(Icons.map_outlined),
+              onPressed: () => context.push(AppRoutes.kMap),
+            ),
+          ),
+        ],
       ),
       body: BlocBuilder<PlaceCubit, PlaceState>(
         builder: (context, state) {
@@ -88,7 +101,7 @@ class _AccessibleLocationScreenState extends State<AccessibleLocationScreen> {
             final allPlaces = state.places;
             final filteredPlaces = selectedType == "all"
                 ? allPlaces
-                : allPlaces.where((p) => p.type == selectedType).toList();
+                : allPlaces.where((p) => p.category == selectedType).toList();
 
             return Column(
               children: [

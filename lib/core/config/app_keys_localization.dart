@@ -307,3 +307,34 @@ abstract class Places {
   static const String call = 'places.call';
 }
 
+abstract class MapKeys {
+  static const String title = 'map.title';
+  static const String openMap = 'map.open_map';
+  static const String myLocation = 'map.my_location';
+  static const String centeredOnYou = 'map.centered_on_you';
+  static const String placesEmpty = 'map.places_empty';
+  static const String placesError = 'map.places_error';
+  static const String retry = 'map.retry';
+  static const String locationNeededTitle = 'map.location_needed_title';
+  static const String locationNeededMessage = 'map.location_needed_message';
+  static const String openLocationSettings = 'map.open_location_settings';
+  static const String permissionNeededTitle = 'map.permission_needed_title';
+  static const String permissionDeniedMessage = 'map.permission_denied_message';
+  static const String permissionDeniedForeverMessage =
+      'map.permission_denied_forever_message';
+  static const String openAppSettings = 'map.open_app_settings';
+  static const String routeCalculating = 'map.route_calculating';
+  static const String routeError = 'map.route_error';
+  static const String routeApiError = 'map.route_api_error';
+  static const String noRoute = 'map.no_route';
+  static const String locationUnavailable = 'map.location_unavailable';
+  static const String clearRoute = 'map.clear_route';
+  static const String distance = 'map.distance';
+  static const String eta = 'map.eta';
+  static const String km = 'map.km';
+  static const String m = 'map.m';
+  static const String min = 'map.min';
+  static const String hour = 'map.hour';
+  static const String tapMarkerHint = 'map.tap_marker_hint';
+}
+

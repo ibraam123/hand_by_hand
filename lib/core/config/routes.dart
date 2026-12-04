@@ -1,6 +1,9 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hand_by_hand/features/home/presentation/views/widgets/help_screen.dart';
 import 'package:hand_by_hand/features/home/presentation/views/widgets/notification_screen_body.dart';
+import 'package:hand_by_hand/features/map/presentation/logic/map_cubit.dart';
+import 'package:hand_by_hand/init_dependcies.dart';
 import '../../features/accessible_places/presentation/views/screens/places_screen.dart';
 import '../../features/auth/presentation/views/forget_password_view.dart';
 import '../../features/auth/presentation/views/sign_in_view.dart';
@@ -10,6 +13,7 @@ import '../../features/community/presenation/views/posts_screen.dart';
 import '../../features/home/presentation/views/screens/language_setting_screen.dart';
 import '../../features/home/presentation/views/screens/main_screen.dart';
 import '../../features/home/presentation/views/widgets/feedback_screen.dart';
+import '../../features/map/presentation/views/screens/map_screen.dart';
 import '../../features/onboarding/models/explanation_screen_model.dart';
 import '../../features/onboarding/views/explanation_view.dart';
 import '../../features/onboarding/views/identification_view.dart';
@@ -42,6 +46,7 @@ class AppRoutes {
   static const String kCommunityChat = '/communityChat';
   static const String kCommunityPosts = '/communityPosts';
   static const String kPlaces = '/places';
+  static const String kMap = '/map';
   static const String kSignLanguageLessonVideo = '/signLanguageLessonVideo';
   static const String kLanguageSettings = '/languageSettings';
   static const String kFullScreenAds = '/fullScreenAds';
@@ -127,6 +132,13 @@ class AppRoutes {
       GoRoute(
         path: kPlaces,
         builder: (context, state) => const AccessibleLocationScreen(),
+      ),
+      GoRoute(
+        path: kMap,
+        builder: (context, state) => BlocProvider(
+          create: (_) => serviceLocator<MapCubit>()..start(),
+          child: const MapScreen(),
+        ),
       ),
       GoRoute(
         path: kSignLanguageLessonVideo,

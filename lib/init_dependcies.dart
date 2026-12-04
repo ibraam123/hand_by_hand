@@ -15,6 +15,13 @@ import 'package:hand_by_hand/features/community/presenation/logic/posts_cubit.da
 import 'package:hand_by_hand/features/home/presentation/logic/favorites_cubit.dart';
 import 'package:hand_by_hand/features/home/presentation/logic/notifications_cubit.dart';
 import 'package:hand_by_hand/features/home/presentation/logic/profile_cubit.dart';
+import 'package:hand_by_hand/features/map/data/data_sources/local/geolocator_location_remote.dart';
+import 'package:hand_by_hand/features/map/data/data_sources/remote/ors_routing_remote.dart';
+import 'package:hand_by_hand/features/map/data/repos/location_repo_impl.dart';
+import 'package:hand_by_hand/features/map/data/repos/routing_repo_impl.dart';
+import 'package:hand_by_hand/features/map/domain/repos/location_repo.dart';
+import 'package:hand_by_hand/features/map/domain/repos/routing_repo.dart';
+import 'package:hand_by_hand/features/map/presentation/logic/map_cubit.dart';
 import 'package:hand_by_hand/features/notification/data/local_data_source/notification_local_data_source.dart';
 import 'package:hand_by_hand/features/notification/data/models/notification_model.dart';
 import 'package:hand_by_hand/features/sign_language/domain/repos/sign_lesson_repo.dart';
@@ -229,6 +236,27 @@ Future<void> init() async {
     () => PlaceCubit(
       serviceLocator<PlaceRepository>(),
       serviceLocator<ProgressService>(),
+    ),
+  );
+
+  // ✅ Map feature (routing, location, places map screen)
+  serviceLocator.registerLazySingleton<OrsRoutingRemote>(
+    () => OrsRoutingRemote(),
+  );
+  serviceLocator.registerLazySingleton<RoutingRepository>(
+    () => RoutingRepositoryImpl(serviceLocator<OrsRoutingRemote>()),
+  );
+  serviceLocator.registerLazySingleton<GeolocatorLocationRemote>(
+    () => const GeolocatorLocationRemote(),
+  );
+  serviceLocator.registerLazySingleton<LocationRepository>(
+    () => LocationRepositoryImpl(serviceLocator<GeolocatorLocationRemote>()),
+  );
+  serviceLocator.registerFactory<MapCubit>(
+    () => MapCubit(
+      placeRepository: serviceLocator<PlaceRepository>(),
+      routingRepository: serviceLocator<RoutingRepository>(),
+      locationRepository: serviceLocator<LocationRepository>(),
     ),
   );
 

@@ -94,9 +94,8 @@ class _PlacesListState extends State<PlacesList> {
     });
   }
 
-  String _getTranslatedType(String type) {
-    switch (type) {
-      case 'cafe':
+  String _getTranslatedType(String? type) {
+    switch (type) {      case 'cafe':
         return CategoriesPlaces.cafe.tr();
       case 'restaurant':
         return CategoriesPlaces.restaurant.tr();
@@ -113,7 +112,7 @@ class _PlacesListState extends State<PlacesList> {
       case 'all':
         return CategoriesPlaces.all.tr();
       default:
-        return type; // fallback if unknown
+        return type ?? ''; // fallback if unknown
     }
   }
 
@@ -138,7 +137,7 @@ class _PlacesListState extends State<PlacesList> {
                 child: ListTile(
                   leading: Icon(Icons.place, color: theme.colorScheme.secondary),
                   title: Text(place.name),
-                  subtitle: Text("${General.type.tr()}: ${_getTranslatedType(place.type)}"),
+                  subtitle: Text("${General.type.tr()}: ${_getTranslatedType(place.category)}"),
                   trailing: IconButton(
                     icon: Icon(
                       isFavorite ? Icons.favorite : Icons.favorite_border,

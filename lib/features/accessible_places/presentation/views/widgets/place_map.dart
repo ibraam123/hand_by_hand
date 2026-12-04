@@ -29,8 +29,10 @@ class PlacesMap extends StatelessWidget {
         ),
         children: [
           TileLayer(
-            urlTemplate:"https://api.maptiler.com/maps/basic-v2/{z}/{x}/{y}.png?key=R9IARqJDkGKr7KsRjDOQ",
-            userAgentPackageName: 'com.hand_by_hand.name',
+            // OpenStreetMap tiles. See OSM tile usage policy:
+            // https://operations.osmfoundation.org/policies/tiles/
+            urlTemplate: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+            userAgentPackageName: 'com.example.hand_by_hand',
           ),
           MarkerLayer(
             markers: places.map((place) {
@@ -38,10 +40,15 @@ class PlacesMap extends StatelessWidget {
                 point: LatLng(place.lat, place.lng),
                 width: 40,
                 height: 40,
-                child: const Icon(
-                  Icons.location_on,
-                  color: Colors.red,
-                  size: 36,
+                alignment: Alignment.center,
+                child: Semantics(
+                  label: place.name,
+                  button: true,
+                  child: const Icon(
+                    Icons.location_on,
+                    color: Colors.red,
+                    size: 36,
+                  ),
                 ),
               );
             }).toList(),
