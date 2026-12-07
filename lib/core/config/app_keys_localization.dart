@@ -230,6 +230,8 @@ abstract class General {
   static const String search = 'general.search';
   static const String settings = 'general.settings';
   static const String logout = 'general.logout';
+  static const String logoutConfirmTitle = 'general.logout_confirm_title';
+  static const String logoutConfirmMessage = 'general.logout_confirm_message';
   static const String submit = 'general.submit';
   static const String thanksFeedback = 'general.thanksFeedback';
   static const String enterYourFeedback = 'general.enter_your_feedback';

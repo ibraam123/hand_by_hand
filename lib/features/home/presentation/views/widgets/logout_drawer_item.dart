@@ -11,6 +11,37 @@ import '../../../../auth/presentation/logic/auth_cubit.dart';
 class LogoutDrawerItem extends StatelessWidget {
   const LogoutDrawerItem({super.key});
 
+  Future<void> _confirmLogout(BuildContext context) async {
+    final authCubit = context.read<AuthCubit>();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(General.logoutConfirmTitle.tr()),
+        content: Text(General.logoutConfirmMessage.tr()),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(General.cancel.tr()),
+          ),
+          FilledButton.icon(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            icon: const Icon(Icons.logout, color: Colors.white),
+            label: Text(General.logout.tr()),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      await authCubit.signOut();
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.clear();
+      if (context.mounted) {
+        GoRouter.of(context).go(AppRoutes.kSignInView);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Align(
@@ -18,12 +49,7 @@ class LogoutDrawerItem extends StatelessWidget {
       child: ListTile(
         leading: const Icon(Icons.logout, color: Colors.red),
         title: Text(tr(General.logout)),
-        onTap: () {
-          context.read<AuthCubit>().signOut();
-          final prefs = SharedPreferences.getInstance();
-          prefs.then((value) => value.clear());
-          GoRouter.of(context).go(AppRoutes.kSignInView);
-        },
+        onTap: () => _confirmLogout(context),
       ),
     );
   }
