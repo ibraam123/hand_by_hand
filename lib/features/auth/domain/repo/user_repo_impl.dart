@@ -26,4 +26,20 @@ class UserRepositoryImpl implements UserRepository {
       'progress': progress.toMap(),
     });
   }
+
+  @override
+  Future<bool> emailExists(String email) async {
+    final normalized = email.trim().toLowerCase();
+    // Check both the normalized and the raw form so documents stored
+    // with mixed-case emails are still matched.
+    for (final candidate in {normalized, email.trim()}) {
+      final snapshot = await firestore
+          .collection('users')
+          .where('email', isEqualTo: candidate)
+          .limit(1)
+          .get();
+      if (snapshot.docs.isNotEmpty) return true;
+    }
+    return false;
+  }
 }

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -144,18 +145,26 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> sendPasswordResetEmail(String email) async {
     emit(ForgotPasswordLoading());
     if (email.isEmpty) {
-      emit(const ForgotPasswordError('Please enter your email address'));
+      emit(ForgotPasswordError('auth.enter_email_address'.tr()));
       return;
     }
 
     try {
+      // Validate that an account actually exists for this email
+      // before sending the reset link.
+      final exists = await _userRepository.emailExists(email);
+      if (!exists) {
+        emit(ForgotPasswordError('auth.email_not_found'.tr()));
+        return;
+      }
+
       await _auth.sendPasswordResetEmail(email: email.trim());
 
       emit(ForgotPasswordSuccess());
     } catch (e) {
-      emit(ForgotPasswordError((
-      FailureHandler.mapException(e)
-      )));
+      emit(ForgotPasswordError(
+          FailureHandler.mapException(e)
+      ));
     }
   }
 
@@ -191,14 +200,16 @@ class AuthCubit extends Cubit<AuthState> {
       action: AuthAction.signup
     ));
     try {
+      // Normalize so the stored email matches the reset-password lookup.
+      final normalizedEmail = email.trim();
       final userCredential = await _auth.createUserWithEmailAndPassword(
-        email: email,
+        email: normalizedEmail,
         password: password,
       );
 
       final user = UserModel(
         id: userCredential.user!.uid,
-        email: email,
+        email: normalizedEmail,
         firstName: firstName,
         lastName: lastName,
       );

@@ -96,13 +96,13 @@ class _ForgetPasswordViewBodyState extends State<ForgetPasswordViewBody> {
                             controller: _emailController,
                             prefixIcon: Icons.email,
                             validator: (value) {
-                              if (value != null &&
-                                  value.isNotEmpty &&
-                                  EmailValidator.validate(value)) {
-                                return null;
-                              } else {
-                                return AuthKeys.enterYourPassword.tr(); // ✅ error msg
+                              if (value == null || value.trim().isEmpty) {
+                                return AuthKeys.enterEmailAddress.tr();
                               }
+                              if (EmailValidator.validate(value.trim())) {
+                                return null;
+                              }
+                              return AuthKeys.pleaseEnterValidEmail.tr();
                             },
                           ),
                           SizedBox(height: 32.h),
@@ -110,7 +110,7 @@ class _ForgetPasswordViewBodyState extends State<ForgetPasswordViewBody> {
                             isLoading: isLoading,
                             text: AuthKeys.sendResetLink.tr(), // ✅ button text
                             width: width,
-                            onTap: () {
+                              onTap: () {
                               if (_formKey.currentState!.validate()) {
                                 context
                                     .read<AuthCubit>()
@@ -120,7 +120,7 @@ class _ForgetPasswordViewBodyState extends State<ForgetPasswordViewBody> {
                               } else {
                                 CustomSnackBar.show(
                                   context,
-                                  message: AuthKeys.enterYourEmail.tr(), // ✅ error
+                                  message: AuthKeys.enterEmailAddress.tr(), // ✅ error
                                   backgroundColor: AppColors.error,
                                   icon: Icons.error,
                                 );

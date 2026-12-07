@@ -60,6 +60,10 @@ abstract class AuthKeys {
   static const String enterConfirmPassword = 'auth.enter_confirm_password';
   static const String pleaseFillInAllFields = 'auth.please_fill_in_all_fields';
 
+  // Reset password hints
+  static const String enterEmailAddress = 'auth.enter_email_address';
+  static const String emailNotFound = 'auth.email_not_found';
+
   // Password strength hints
   static const String passwordRequirementsTitle = 'auth.password_requirements_title';
   static const String passwordRequirementMinLength = 'auth.password_requirement_min_length';

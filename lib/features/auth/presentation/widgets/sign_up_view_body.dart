@@ -176,7 +176,7 @@ class _SignUpViewBodyState extends State<SignUpViewBody> {
                             onTap: () {
                               if (_formKey.currentState!.validate()) {
                                 context.read<AuthCubit>().signUpWithEmailAndPassword(
-                                  email: _emailController.text,
+                                  email: _emailController.text.trim(),
                                   password: _passwordController.text,
                                   firstName: _firstNameController.text,
                                   lastName: _lastNameController.text,

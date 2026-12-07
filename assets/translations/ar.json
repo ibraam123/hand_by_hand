@@ -59,7 +59,9 @@
     "password_must_be_at_least_6_characters" : "يجب أن تكون كلمة المرور 6 أحرف أو أكثر",
     "please_enter_valid_email": "من فضلك أدخل بريدًا إلكترونيًا صالحًا",
     "send_reset_link": "إرسال رابط إعادة التعيين",
-    "back_to_sign_in": "العودة إلى تسجيل الدخول"
+    "back_to_sign_in": "العودة إلى تسجيل الدخول",
+    "enter_email_address": "من فضلك أدخل بريدك الإلكتروني",
+    "email_not_found": "لا يوجد حساب بهذا البريد الإلكتروني. من فضلك تأكد منه وحاول مرة أخرى."
   },
 
   "onboarding": {
