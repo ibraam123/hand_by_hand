@@ -11,6 +11,8 @@ import 'package:hand_by_hand/features/auth/data/repo/user_repo.dart';
 import 'package:hand_by_hand/features/community/data/data_sources/remote/posts_remote.dart';
 import 'package:hand_by_hand/features/community/presenation/logic/comments_cubit.dart';
 import 'package:hand_by_hand/features/community/presenation/logic/message_cubit.dart';
+import 'package:hand_by_hand/features/community/presenation/logic/voice_player_cubit.dart';
+import 'package:hand_by_hand/features/community/presenation/logic/voice_recorder_cubit.dart';
 import 'package:hand_by_hand/features/community/presenation/logic/posts_cubit.dart';
 import 'package:hand_by_hand/features/home/presentation/logic/favorites_cubit.dart';
 import 'package:hand_by_hand/features/home/presentation/logic/notifications_cubit.dart';
@@ -52,6 +54,9 @@ import 'features/role_model/domain/repos/role_model_repo.dart';
 import 'features/role_model/presenatation/logic/role_model_cubit.dart';
 import 'features/sign_language/data/data_sources/sign_language_remote_data_source.dart';
 import 'features/sign_language/data/repos/sign_lesson_repo_impl.dart';
+import 'package:hand_by_hand/core/services/audio/voice_file_service.dart';
+import 'package:hand_by_hand/core/services/audio/voice_player_service.dart';
+import 'package:hand_by_hand/core/services/audio/voice_recorder_service.dart';
 import 'features/sign_language/presentation/logic/sign_language_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -96,6 +101,24 @@ Future<void> init() async {
     ),
   );
 
+  // Voice messages: local file storage + recording + playback
+  serviceLocator.registerLazySingleton<VoiceFileService>(
+    () => VoiceFileService(),
+  );
+  serviceLocator.registerLazySingleton<VoiceRecorderService>(
+    () => VoiceRecorderService(serviceLocator<VoiceFileService>()),
+  );
+  serviceLocator.registerLazySingleton<VoicePlayerService>(
+    () => VoicePlayerService(),
+  );
+
+  serviceLocator.registerLazySingleton<VoiceRecorderCubit>(
+    () => VoiceRecorderCubit(serviceLocator<VoiceRecorderService>()),
+  );
+  serviceLocator.registerLazySingleton<VoicePlayerCubit>(
+    () => VoicePlayerCubit(serviceLocator<VoicePlayerService>()),
+  );
+
   serviceLocator.registerLazySingleton<CommunityChatRepository>(
     () => CommunityChatRepositoryImpl(
       serviceLocator<FirebaseFirestore>(),
@@ -104,7 +127,10 @@ Future<void> init() async {
   );
 
   serviceLocator.registerFactory<MessageCubit>(
-    () => MessageCubit(serviceLocator<CommunityChatRepository>()),
+    () => MessageCubit(
+      serviceLocator<CommunityChatRepository>(),
+      voiceFileService: serviceLocator<VoiceFileService>(),
+    ),
   );
 
   serviceLocator.registerFactory<CommentsCubit>(

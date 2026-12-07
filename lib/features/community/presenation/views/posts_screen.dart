@@ -105,11 +105,11 @@ class _PostsScreenState extends State<PostsScreen> {
                     const SizedBox(height: 16),
                     Text(
                       General.noPostsYet.tr(),
-                      style: TextStyle(fontSize: 18, color: Colors.grey), // Consider using theme.colorScheme.secondary
+                      style: const TextStyle(fontSize: 18, color: Colors.grey), // Consider using theme.colorScheme.secondary
                     ),
                     Text(
                       General.beTheFirstToShare.tr(),
-                      style: TextStyle(color: Colors.grey), // Consider using theme.colorScheme.secondary
+                      style: const TextStyle(color: Colors.grey), // Consider using theme.colorScheme.secondary
                     ),
                   ],
                 ),

@@ -1,3 +1,4 @@
+import 'package:device_preview/device_preview.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -15,6 +16,8 @@ import 'core/config/bloc_observer.dart';
 import 'features/accessible_places/presentation/logic/place_cubit.dart';
 import 'features/auth/presentation/logic/auth_cubit.dart';
 import 'features/community/presenation/logic/message_cubit.dart';
+import 'features/community/presenation/logic/voice_player_cubit.dart';
+import 'features/community/presenation/logic/voice_recorder_cubit.dart';
 import 'features/community/presenation/logic/posts_cubit.dart';
 import 'features/home/presentation/logic/notifications_cubit.dart';
 import 'features/home/presentation/logic/profile_cubit.dart';
@@ -38,14 +41,21 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Do not call WidgetsFlutterBinding.ensureInitialized()
+  // DevicePreview 3.0.0 already initializes the binding.
 
   Bloc.observer = AppBlocObserver();
 
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  FirebaseMessaging.onBackgroundMessage(
+    _firebaseMessagingBackgroundHandler,
+  );
 
   await EasyLocalization.ensureInitialized();
 
@@ -64,10 +74,13 @@ Future<void> main() async {
 
   runApp(
     EasyLocalization(
-      child: const MyApp(),
-      supportedLocales: const [Locale('en'), Locale('ar')],
+      supportedLocales: const [
+        Locale('en'),
+        Locale('ar'),
+      ],
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
+      child: const MyApp(),
     ),
   );
 }
@@ -105,6 +118,12 @@ class MyApp extends StatelessWidget {
             BlocProvider(
               create: (context) =>
                   serviceLocator<MessageCubit>()..loadMessages(),
+            ),
+            BlocProvider(
+              create: (context) => serviceLocator<VoiceRecorderCubit>(),
+            ),
+            BlocProvider(
+              create: (context) => serviceLocator<VoicePlayerCubit>(),
             ),
             BlocProvider(
                 create: (context) => serviceLocator<ThemeCubit>()

@@ -41,6 +41,7 @@ class _AccessibleLocationScreenState extends State<AccessibleLocationScreen> {
 
   final List<CategoryEntity> categories = [
     CategoryEntity("all", CategoriesPlaces.all.tr()),
+    CategoryEntity("bank", CategoriesPlaces.bank.tr()),
     CategoryEntity("cafe", CategoriesPlaces.cafe.tr()),
     CategoryEntity("restaurant", CategoriesPlaces.restaurant.tr()),
     CategoryEntity("park", CategoriesPlaces.park.tr()),

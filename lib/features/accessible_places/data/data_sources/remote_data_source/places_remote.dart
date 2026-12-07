@@ -12,7 +12,7 @@ abstract class PlacesRemote {
 }
 
 class PlacesRemoteImpl implements PlacesRemote {
-  static const String _collection = 'places';
+  static const String _collection = 'accessible_location';
 
   final FirebaseFirestore firestore;
   PlacesRemoteImpl(this.firestore);

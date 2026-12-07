@@ -55,13 +55,13 @@ class MenuDrawerItems extends StatelessWidget {
           GoRouter.of(context).push(AppRoutes.kKnowAboutUs);
         },
       ),
-      ListTile(
+      /*ListTile(
         leading: const Icon(Icons.ad_units, color: Colors.blue),
         title: Text(tr(Profile.about)),
         onTap: () {
           GoRouter.of(context).push(AppRoutes.kFullScreenAds);
         },
-      ),
+      ),*/
       // ⭐ Rate Us
       ListTile(
         leading: const Icon(Icons.star, color: Colors.blue),

@@ -177,6 +177,12 @@ abstract class Community {
   static const String like = 'community.like';
   static const String comments = 'community.comments';
   static const String share = 'community.share';
+  static const String voiceUnavailable = 'community.voice_unavailable';
+  static const String recording = 'community.recording';
+  static const String micDenied = 'community.mic_denied';
+  static const String recordingError = 'community.recording_error';
+  static const String deleteMessageTitle = 'community.delete_message_title';
+  static const String deleteMessageConfirm = 'community.delete_message_confirm';
 }
 
 abstract class Notifications{
@@ -255,6 +261,7 @@ abstract class RoleModels {
 
 abstract class CategoriesPlaces {
   static const String all = 'categories_places.all';
+  static const String bank = 'categories_places.bank';
   static const String cafe = 'categories_places.cafe';
   static const String restaurant = 'categories_places.restaurant';
   static const String park = 'categories_places.park';

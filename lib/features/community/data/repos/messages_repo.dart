@@ -6,6 +6,11 @@ import '../../domain/entities/message_entitiy.dart';
 abstract class CommunityChatRepository {
   Stream<List<MessageEntity>> getMessages();
   Future<void> sendMessage(String text);
+  Future<void> sendVoiceMessage({
+    required String audioFile,
+    required int durationSec,
+  });
+  Future<void> deleteMessage(String docId);
 }
 
 class CommunityChatRepositoryImpl implements CommunityChatRepository {
@@ -25,10 +30,13 @@ class CommunityChatRepositoryImpl implements CommunityChatRepository {
       return snapshot.docs.map((doc) {
         final data = doc.data();
         return MessageEntity(
+          docId: doc.id,
           id: data["id"] ?? "",
-          name: data["name"] ??
-              (data["id"] as String).split('@').first,
+          name: data["name"] ?? (data["id"] as String).split('@').first,
           text: data["text"] ?? "",
+          type: data["type"] == "voice" ? MessageType.voice : MessageType.text,
+          audioFile: data["audioFile"],
+          durationSec: (data["duration"] as num?)?.toInt() ?? 0,
           createdAt: (data["createdAt"] as Timestamp?)?.toDate() ?? DateTime.now(),
         );
       }).toList();
@@ -48,5 +56,32 @@ class CommunityChatRepositoryImpl implements CommunityChatRepository {
       "senderName": senderName,
       "createdAt": FieldValue.serverTimestamp(),
     });
+  }
+
+  @override
+  Future<void> sendVoiceMessage({
+    required String audioFile,
+    required int durationSec,
+  }) async {
+    final user = auth.currentUser;
+    if (user == null || audioFile.isEmpty) return;
+
+    final senderName = user.displayName ?? user.email!.split('@').first;
+
+    await firestore.collection("messages").add({
+      "text": "",
+      "type": "voice",
+      "audioFile": audioFile,
+      "duration": durationSec,
+      "id": user.email,
+      "senderName": senderName,
+      "createdAt": FieldValue.serverTimestamp(),
+    });
+  }
+
+  @override
+  Future<void> deleteMessage(String docId) async {
+    if (docId.isEmpty) return;
+    await firestore.collection("messages").doc(docId).delete();
   }
 }
