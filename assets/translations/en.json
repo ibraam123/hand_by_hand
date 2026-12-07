@@ -24,6 +24,7 @@
   "categories_places" : {
     "all" : "all" ,
     "cafe" : "cafe" ,
+    "bank" : "bank" ,
     "restaurant" : "restaurant" ,
     "hospital" : "hospital" ,
     "pharmacy" : "pharmacy" ,
@@ -85,6 +86,14 @@
     "password_must_be_at_least_6_characters" : "Please enter a password with at least 6 characters",
     "please_fill_in_all_fields" : "Please fill in all fields",
     "or" : "Or",
+
+    "password_requirements_title" : "Your password must contain:",
+    "password_requirement_min_length" : "At least 8 characters",
+    "password_requirement_uppercase" : "An uppercase letter (A-Z)",
+    "password_requirement_lowercase" : "A lowercase letter (a-z)",
+    "password_requirement_digit" : "A number (0-9)",
+    "password_requirement_special" : "A special character (!@#$%...)",
+    "password_too_weak" : "Your password is too weak. Please follow the requirements below.",
 
     "enter_your_email" : "Email",
     "back_to_sign_in": "Back to Sign In"
@@ -199,7 +208,13 @@
     "social_feed": "Social Media Feed",
     "social_desc": "Share and discover posts from the community",
     "type_message": "Type a message...",
-    "add_comment": "Add a comment..."
+    "add_comment": "Add a comment...",
+    "voice_unavailable": "Voice message unavailable on this device",
+    "recording": "Recording...",
+    "mic_denied": "Microphone permission is required to record voice messages",
+    "recording_error": "Recording failed, please try again",
+    "delete_message_title": "Delete message",
+    "delete_message_confirm": "This message will be permanently deleted. Continue?"
   },
 
   "help_support": {
@@ -247,6 +262,8 @@
     "search": "Search",
     "settings": "Settings",
     "logout": "Logout",
+    "logout_confirm_title" : "Logout",
+    "logout_confirm_message" : "Are you sure you want to log out?",
     "loading": "Loading...",
     "error": "Error",
     "success": "Success",
@@ -270,4 +287,35 @@
     "progress_saved": "Your progress is automatically saved when you complete 90% of the video"
   }
 
+
+,
+  "map": {
+    "title": "Map",
+    "open_map": "Open map",
+    "my_location": "My location",
+    "centered_on_you": "Centered on your location",
+    "places_empty": "No places yet. Add one or check back later.",
+    "places_error": "Couldn't load places. Check your connection and try again.",
+    "retry": "Retry",
+    "location_needed_title": "Location needed",
+    "location_needed_message": "To show routes from where you are, please turn on device location services.",
+    "open_location_settings": "Open location settings",
+    "permission_needed_title": "Location permission",
+    "permission_denied_message": "We need your location permission to draw routes to places. You can retry anytime.",
+    "permission_denied_forever_message": "Location permission was permanently denied. Enable it in app settings to draw routes.",
+    "open_app_settings": "Open app settings",
+    "route_calculating": "Calculating route…",
+    "route_error": "Couldn't calculate the route. Check your connection and try again.",
+    "route_api_error": "The routing service is unavailable right now. Please try again later.",
+    "no_route": "No route could be found to this place.",
+    "location_unavailable": "Your position is not available yet. Try again.",
+    "clear_route": "Clear route",
+    "distance": "Distance",
+    "eta": "ETA",
+    "km": "km",
+    "m": "m",
+    "min": "min",
+    "hour": "h",
+    "tap_marker_hint": "Tap a place marker to see the route"
+  }
 }

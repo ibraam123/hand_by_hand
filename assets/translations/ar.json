@@ -47,6 +47,14 @@
     "forgot_password_question": "هل نسيت كلمة المرور؟",
     "please_fill_in_all_fields" : "من فضلك أدخل جميع الحقول",
     "or" : "أو",
+
+    "password_requirements_title" : "يجب أن تحتوي كلمة المرور على:",
+    "password_requirement_min_length" : "8 أحرف على الأقل",
+    "password_requirement_uppercase" : "حرف كبير (A-Z)",
+    "password_requirement_lowercase" : "حرف صغير (a-z)",
+    "password_requirement_digit" : "رقم (0-9)",
+    "password_requirement_special" : "رمز خاص (!@#$%...)",
+    "password_too_weak" : "كلمة المرور ضعيفة جدًا. من فضلك اتبع المتطلبات أدناه.",
     "password_reset_email_sent": "تم إرسال رابط إعادة تعيين كلمة المرور بنجاح!",
     "password_must_be_at_least_6_characters" : "يجب أن تكون كلمة المرور 6 أحرف أو أكثر",
     "please_enter_valid_email": "من فضلك أدخل بريدًا إلكترونيًا صالحًا",
@@ -104,6 +112,7 @@
   "categories_places" : {
     "all" : "الكل" ,
     "cafe" : "مقهى" ,
+    "bank" : "مصرف" ,
     "restaurant" : "مطعم" ,
     "hospital" : "مستشفى" ,
     "pharmacy" : "صيدلية" ,
@@ -209,7 +218,13 @@
     "social_feed": "خلاصة وسائل التواصل الاجتماعي",
     "social_desc": "شارك واكتشف المشاركات من المجتمع",
     "type_message": "اكتب رسالة...",
-    "add_comment": "أضف تعليقاً..."
+    "add_comment": "أضف تعليقاً...",
+    "voice_unavailable": "الرسالة الصوتية غير متوفرة على هذا الجهاز",
+    "recording": "جارٍ التسجيل...",
+    "mic_denied": "إذن الميكروفون مطلوب لتسجيل الرسائل الصوتية",
+    "recording_error": "فشل التسجيل، حاول مرة أخرى",
+    "delete_message_title": "حذف الرسالة",
+    "delete_message_confirm": "سيتم حذف هذه الرسالة نهائياً. هل تريد المتابعة؟"
   },
 
   "help_support": {
@@ -251,6 +266,8 @@
     "search": "بحث",
     "settings": "الإعدادات",
     "logout": "تسجيل الخروج",
+    "logout_confirm_title" : "تسجيل الخروج",
+    "logout_confirm_message" : "هل أنت متأكد أنك تريد تسجيل الخروج؟",
     "loading": "جارٍ التحميل...",
     "error": "خطأ",
     "success": "نجاح",
@@ -274,4 +291,35 @@
     "progress_saved": "يتم حفظ تقدمك تلقائيًا عند إكمال 90٪ من الفيديو"
   }
 
+
+,
+  "map": {
+    "title": "الخريطة",
+    "open_map": "فتح الخريطة",
+    "my_location": "موقعي",
+    "centered_on_you": "تم التمركز على موقعك",
+    "places_empty": "لا توجد أماكن بعد. أضف مكانًا أو حاول لاحقًا.",
+    "places_error": "تعذر تحميل الأماكن. تحقق من اتصالك وحاول مرة أخرى.",
+    "retry": "إعادة المحاولة",
+    "location_needed_title": "مطلوب تحديد الموقع",
+    "location_needed_message": "لعرض المسار من موقعك، يرجى تشغيل خدمات الموقع على جهازك.",
+    "open_location_settings": "فتح إعدادات الموقع",
+    "permission_needed_title": "إذن تحديد الموقع",
+    "permission_denied_message": "نحتاج إذن تحديد الموقع لرسم المسارات إلى الأماكن. يمكنك إعادة المحاولة في أي وقت.",
+    "permission_denied_forever_message": "تم رفض إذن تحديد الموقع نهائيًا. فعّله من إعدادات التطبيق لرسم المسارات.",
+    "open_app_settings": "فتح إعدادات التطبيق",
+    "route_calculating": "جارٍ حساب المسار...",
+    "route_error": "تعذر حساب المسار. تحقق من اتصالك وحاول مرة أخرى.",
+    "route_api_error": "خدمة المسارات غير متاحة حاليًا. حاول مرة أخرى لاحقًا.",
+    "no_route": "لا يوجد مسار متاح لهذا المكان.",
+    "location_unavailable": "موقعك غير متاح بعد. حاول مرة أخرى.",
+    "clear_route": "مسح المسار",
+    "distance": "المسافة",
+    "eta": "الوقت المتوقع",
+    "km": "كم",
+    "m": "م",
+    "min": "دقيقة",
+    "hour": "س",
+    "tap_marker_hint": "اضغط على علامة مكان لعرض المسار"
+  }
 }

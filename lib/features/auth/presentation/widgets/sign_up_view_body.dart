@@ -8,6 +8,8 @@ import 'package:hand_by_hand/core/widgets/custom_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hand_by_hand/features/auth/presentation/widgets/custom_form_text_field.dart';
 import 'package:hand_by_hand/features/auth/presentation/widgets/message_second_option.dart';
+import 'package:hand_by_hand/features/auth/presentation/widgets/password_requirements_hint.dart';
+import 'package:hand_by_hand/features/auth/domain/password_validation.dart';
 
 import '../../../../core/config/app_colors.dart';
 import '../../../../core/config/routes.dart';
@@ -139,6 +141,7 @@ class _SignUpViewBodyState extends State<SignUpViewBody> {
                             controller: _passwordController,
                             obscureText: isObscure,
                             prefixIcon: Icons.lock,
+                            onChanged: (_) => setState(() {}),
                             suffixIconButton: IconButton(
                               onPressed: () {
                                 setState(() {
@@ -151,13 +154,20 @@ class _SignUpViewBodyState extends State<SignUpViewBody> {
                               ),
                             ),
                             validator: (value) {
-                              if (value != null && value.length >= 6) {
-                                return null;
-                              } else {
-                                return AuthKeys.passwordMustBeAtLeast6Characters.tr();
+                              final password = value ?? '';
+                              if (password.isEmpty) {
+                                return AuthKeys.enterPassword.tr();
                               }
+                              if (PasswordValidation.isStrong(password)) {
+                                return null;
+                              }
+                              return AuthKeys.passwordTooWeak.tr();
                             },
                           ),
+                          if (_passwordController.text.isNotEmpty)
+                            PasswordRequirementsHint(
+                              password: _passwordController.text,
+                            ),
                           SizedBox(height: 32.h),
                           CustomButton(
                             text: AuthKeys.signUp.tr(),

@@ -59,6 +59,15 @@ abstract class AuthKeys {
   static const String enterPassword = 'auth.enter_password';
   static const String enterConfirmPassword = 'auth.enter_confirm_password';
   static const String pleaseFillInAllFields = 'auth.please_fill_in_all_fields';
+
+  // Password strength hints
+  static const String passwordRequirementsTitle = 'auth.password_requirements_title';
+  static const String passwordRequirementMinLength = 'auth.password_requirement_min_length';
+  static const String passwordRequirementUppercase = 'auth.password_requirement_uppercase';
+  static const String passwordRequirementLowercase = 'auth.password_requirement_lowercase';
+  static const String passwordRequirementDigit = 'auth.password_requirement_digit';
+  static const String passwordRequirementSpecial = 'auth.password_requirement_special';
+  static const String passwordTooWeak = 'auth.password_too_weak';
 }
 
 /// Onboarding Keys
